@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<launch>
+<arg name="move_prismatic_service_name" default="deck/control"/>
+<arg name="status_topic_name" default="prismatic/status"/>
+<arg name="temperature_topic_name" default="prismatic/temperature"/>
+<arg name="deck_position_topic_name" default="deck/state"/>
+
+<!-- Not used by the fake node. Accepted so this file can replace prismatic_drivers.launch in an include -->
+<arg name="driver_port" default=""/>
+<arg name="config_dir" default=""/>
+<arg name="m1_current_topic_name" default=""/>
+<arg name="m2_current_topic_name" default=""/>
+<arg name="m1_current_last_topic_name" default=""/>
+<arg name="m2_current_last_topic_name" default=""/>
+<arg name="output_power_topic_name" default=""/>
+<arg name="mower_emergency_stop_param" default=""/>
+<arg name="mower_ce_block_enabled_param" default=""/>
+
+
+<node pkg="roboclaw_ros" type="fake_roboclaw.py" name="prismatic_driver_node" respawn="true" output="screen">
+    <remap from="deck/control" to="$(arg move_prismatic_service_name)"/>
+    <remap from="prismatic/status" to="$(arg status_topic_name)"/>
+    <remap from="prismatic/temperature" to="$(arg temperature_topic_name)"/>
+    <remap from="deck/state" to="$(arg deck_position_topic_name)"/>
+</node>
+
+</launch>
